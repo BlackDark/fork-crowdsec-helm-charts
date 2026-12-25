@@ -699,6 +699,7 @@ controller:
 | `agent.wait_for_lapi.image.pullPolicy`           | Image pull policy for the wait-for-lapi init container                                     | `""`    |
 | `agent.wait_for_lapi.image.tag`                  | Image tag for the wait-for-lapi init container                                             | `""`    |
 | `agent.wait_for_lapi.securityContext`            | Security context for the wait-for-lapi init container                                      | `{}`    |
+| `agent.wait_for_lapi.resources`                  | Resource requests and limits for the init container that waits for LAPI and registers with it | `{}`    |
 | `appsec.enabled`                                 | [object] Enable AppSec component (disabled by default)                                     | `false` |
 | `appsec.lapiURL`                                 | URL the AppSec component uses to reach LAPI (defaults to internal service URL)             | `""`    |
 | `appsec.lapiHost`                                | Hostname the AppSec component uses to reach LAPI                                           | `""`    |
@@ -744,3 +745,4 @@ controller:
 | `appsec.wait_for_lapi.image.pullPolicy`          | Image pull policy for the wait-for-lapi init container                                     | `""`    |
 | `appsec.wait_for_lapi.image.tag`                 | Image tag for the wait-for-lapi init container                                             | `1.28`  |
 | `appsec.wait_for_lapi.securityContext`           | Security context for the wait-for-lapi init container                                      | `{}`    |
+| `appsec.wait_for_lapi.resources`                 | Resource requests and limits for the init container that waits for LAPI and registers with it | `{}`    |
