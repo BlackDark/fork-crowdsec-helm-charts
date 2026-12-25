@@ -747,6 +747,14 @@ agent:
     securityContext:
       allowPrivilegeEscalation: false
       privileged: false
+    # -- Resources of the init container that waits for LAPI and registers
+    ## @param agent.wait_for_lapi.resources [object] Resource requests and limits for the init container that waits for LAPI and registers with it
+    resources:
+      limits:
+        memory: 50Mi
+      requests:
+        cpu: 1m
+        memory: 10Mi
 
 # -- Enable AppSec (https://docs.crowdsec.net/docs/next/appsec/intro)
 appsec:
@@ -997,3 +1005,11 @@ appsec:
     securityContext:
       allowPrivilegeEscalation: false
       privileged: false
+    # -- Resources of the init container that waits for LAPI and registers
+    ## @param appsec.wait_for_lapi.resources [object] Resource requests and limits for the init container that waits for LAPI and registers with it
+    resources:
+      limits:
+        memory: 50Mi
+      requests:
+        cpu: 1m
+        memory: 10Mi

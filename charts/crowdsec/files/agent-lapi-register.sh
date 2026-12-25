@@ -75,7 +75,10 @@ validate_stored_credentials() {
 
 if [ "$PVC_ENABLED" = "true" ] && [ "$REUSE" = "true" ] && [ -s "$PVC_PATH/local_api_credentials.yaml" ]; then
   if [ ! -f "$PVC_PATH/config.yaml" ]; then
-    cp -a /staging/etc/crowdsec/. "$PVC_PATH/"
+    for f in /staging/etc/crowdsec/*; do
+      base=$(basename "$f")
+      [ -e "$PVC_PATH/$base" ] || cp -a "$f" "$PVC_PATH/$base"
+    done
   fi
   if [ ! -f "$PVC_PATH/config.yaml" ]; then
     echo "PVC missing config.yaml; will register instead of reusing credentials"
@@ -90,8 +93,15 @@ if [ "$PVC_ENABLED" = "true" ] && [ "$REUSE" = "true" ] && [ -s "$PVC_PATH/local
     rm -f "$PVC_PATH/local_api_credentials.yaml"
   elif [ "$VALIDATE" = "true" ]; then
     if ! validate_stored_credentials; then
-      echo "LAPI rejected stored credentials for $USERNAME; re-registering"
       cat /tmp/lapi-check.err >&2 || true
+      # LAPI refuses to register an existing name again, so credentials deleted by mistake
+      # lock the agent out. "incorrect Username or Password" is not proof: LAPI also
+      # answers it when its own database update fails.
+      if ! grep -q "machine not found" /tmp/lapi-check.err; then
+        echo "could not validate stored credentials for $USERNAME; keeping them" >&2
+        exit 1
+      fi
+      echo "LAPI does not know $USERNAME; re-registering"
       rm -f "$PVC_PATH/local_api_credentials.yaml"
     else
       if [ ! -f "$PVC_PATH/config.yaml" ]; then
